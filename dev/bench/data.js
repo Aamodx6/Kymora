@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796021026129,
+  "lastUpdate": 1796047215332,
   "repoUrl": "https://github.com/Aamodx6/Kymora",
   "entries": {
     "Kymora Core33 1kx500 Benchmark": [
@@ -825,6 +825,35 @@ window.BENCHMARK_DATA = {
             "range": "0.0789",
             "unit": "ms",
             "extra": "runs=30, cv=0.056"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]",
+            "email": "49699333+dependabot[bot]@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "b3c996c43fdf9c1405a0fee6c71a415480e0a29e",
+          "message": "build(deps): bump anchore/sbom-action (#52)\n\nBumps the actions group with 1 update: [anchore/sbom-action](https://github.com/anchore/sbom-action).\n\n\nUpdates `anchore/sbom-action` from 0.24.3 to 0.24.4\n- [Release notes](https://github.com/anchore/sbom-action/releases)\n- [Changelog](https://github.com/anchore/sbom-action/blob/main/RELEASE.md)\n- [Commits](https://github.com/anchore/sbom-action/compare/66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c...dfcb83b97731532d72be422cbc51ee64adb6fd56)\n\n---\nupdated-dependencies:\n- dependency-name: anchore/sbom-action\n  dependency-version: 0.24.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-11-30T06:42:11Z",
+          "url": "https://github.com/Aamodx6/Kymora/commit/b3c996c43fdf9c1405a0fee6c71a415480e0a29e"
+        },
+        "date": 1796047214643,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "core33_1000x500",
+            "value": 3.4485,
+            "range": "0.2184",
+            "unit": "ms",
+            "extra": "runs=30, cv=0.145"
           }
         ]
       }
