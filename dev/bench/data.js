@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795954387230,
+  "lastUpdate": 1796021026129,
   "repoUrl": "https://github.com/Aamodx6/Kymora",
   "entries": {
     "Kymora Core33 1kx500 Benchmark": [
@@ -589,6 +589,37 @@ window.BENCHMARK_DATA = {
             "range": "0.3038",
             "unit": "ms",
             "extra": "runs=30, cv=0.107"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b3c996c43fdf9c1405a0fee6c71a415480e0a29e",
+          "message": "build(deps): bump anchore/sbom-action (#52)\n\nBumps the actions group with 1 update: [anchore/sbom-action](https://github.com/anchore/sbom-action).\n\n\nUpdates `anchore/sbom-action` from 0.24.3 to 0.24.4\n- [Release notes](https://github.com/anchore/sbom-action/releases)\n- [Changelog](https://github.com/anchore/sbom-action/blob/main/RELEASE.md)\n- [Commits](https://github.com/anchore/sbom-action/compare/66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c...dfcb83b97731532d72be422cbc51ee64adb6fd56)\n\n---\nupdated-dependencies:\n- dependency-name: anchore/sbom-action\n  dependency-version: 0.24.4\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-11-30T12:12:11+05:30",
+          "tree_id": "7b8254ea95277c3a398ad984fcb2f26ed64db7c7",
+          "url": "https://github.com/Aamodx6/Kymora/commit/b3c996c43fdf9c1405a0fee6c71a415480e0a29e"
+        },
+        "date": 1796021025736,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "core33_1000x500",
+            "value": 4.8071,
+            "range": "0.0502",
+            "unit": "ms",
+            "extra": "runs=30, cv=0.016"
           }
         ]
       }
