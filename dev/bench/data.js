@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796740935924,
+  "lastUpdate": 1796767059117,
   "repoUrl": "https://github.com/Aamodx6/Kymora",
   "entries": {
     "Kymora Core33 1kx500 Benchmark": [
@@ -620,6 +620,37 @@ window.BENCHMARK_DATA = {
             "range": "0.0502",
             "unit": "ms",
             "extra": "runs=30, cv=0.016"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f85bc5e6de93ae1b496dc08a4064d66341c00d41",
+          "message": "build(deps): bump the actions group with 2 updates (#53)\n\nBumps the actions group with 2 updates: [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) and [softprops/action-gh-release](https://github.com/softprops/action-gh-release).\n\n\nUpdates `astral-sh/setup-uv` from 10.4.0 to 10.4.2\n- [Release notes](https://github.com/astral-sh/setup-uv/releases)\n- [Commits](https://github.com/astral-sh/setup-uv/compare/1db35dd8eee11c5894872e0b383ae6c406cf738d...36300bab3f61b84e19f32b6bd26b7897f3c7e951)\n\nUpdates `softprops/action-gh-release` from 3.0.4 to 3.0.5\n- [Release notes](https://github.com/softprops/action-gh-release/releases)\n- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)\n- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)\n\n---\nupdated-dependencies:\n- dependency-name: astral-sh/setup-uv\n  dependency-version: 10.4.2\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n- dependency-name: softprops/action-gh-release\n  dependency-version: 3.0.5\n  dependency-type: direct:production\n  update-type: version-update:semver-patch\n  dependency-group: actions\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-09T03:25:43+05:30",
+          "tree_id": "0badc3d03b306df95fa613f55f4cb4bfc6d7f3f9",
+          "url": "https://github.com/Aamodx6/Kymora/commit/f85bc5e6de93ae1b496dc08a4064d66341c00d41"
+        },
+        "date": 1796767058835,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "core33_1000x500",
+            "value": 4.9507,
+            "range": "0.0543",
+            "unit": "ms",
+            "extra": "runs=30, cv=0.025"
           }
         ]
       }
