@@ -100,24 +100,24 @@ def main() -> None:
     except Exception as e:
         print(f"polars failed: {e}")
 
-    # 4. aeon SummaryTransformer (16T)
+    # 4. aeon SevenNumberSummary (single-threaded)
     try:
-        from aeon.transformations.collection.feature_based import Summary
+        from aeon.transformations.collection.feature_based import SevenNumberSummary
         X3 = X[:, None, :]
-        st = Summary(n_jobs=16)
+        st = SevenNumberSummary()
         st_out = st.fit_transform(X3)
         st_ms = time_fn(lambda: st.transform(X3), warmup=1, repeats=3)
         results.append({
-            "library": "aeon Summary (16T)",
+            "library": "aeon SevenNumberSummary (1T)",
             "features": int(st_out.shape[1]),
             "median_ms": st_ms,
             "series_per_sec": n_series / (st_ms / 1000.0),
             "ratio_vs_kymora": st_ms / km_ms,
             "note": "aeon 1.6.0 fit already excluded",
         })
-        print(f"aeon Summary (16T): {st_ms:.2f} ms ({st_out.shape[1]} feats)", flush=True)
+        print(f"aeon SevenNumberSummary (1T): {st_ms:.2f} ms ({st_out.shape[1]} feats)", flush=True)
     except Exception as e:
-        print(f"aeon Summary failed: {e}")
+        print(f"aeon SevenNumberSummary failed: {e}")
 
     # 5. aeon Catch22 (16T)
     try:

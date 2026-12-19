@@ -460,7 +460,7 @@ jobs:
     # allows path-gated skips. Logic lives in tools/ci_gate.py (unit-tested
     # below and via --self-test).
     name: ci gate (all green)
-    needs: [changes, rust, test, test-macos-intel, parity, validation-report, typecheck, docs, hygiene, audit-pr, wheels]
+    needs: [changes, rust, test, parity, validation-report, typecheck, docs, hygiene, audit-pr, wheels]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -55,8 +55,10 @@ class NaiveRawPowerSum:
         w = self.w
         mu = self.s1 / w
         var = self.s2 / w - mu * mu
-        if var <= 0.0 or not math.isfinite(var):
+        if not math.isfinite(var) or var < 0.0:
             return {"mean": mu, "std": float("nan"), "var": var, "skew": float("nan"), "kurt": float("nan")}
+        if var == 0.0:
+            return {"mean": mu, "std": 0.0, "var": 0.0, "skew": float("nan"), "kurt": float("nan")}
         std = math.sqrt(var)
         m3 = self.s3 / w - 3.0 * mu * (self.s2 / w) + 2.0 * mu * mu * mu
         m4 = self.s4 / w - 4.0 * mu * (self.s3 / w) + 6.0 * mu * mu * (self.s2 / w) - 3.0 * mu**4
@@ -66,16 +68,36 @@ class NaiveRawPowerSum:
 def ref_stats(window: np.ndarray) -> dict[str, float]:
     if not np.all(np.isfinite(window)):
         return {"mean": float("nan"), "std": float("nan"), "var": float("nan"), "skew": float("nan"), "kurt": float("nan")}
-    x = window.astype(np.float64)
-    mu = float(np.mean(x))
-    d = x - mu
-    var = float(np.mean(d * d))
-    if var == 0.0:
+    # Use offset-centered arithmetic in longdouble to prevent cancellation on
+    # large-offset regimes (e.g. 1e9 + N(0,1)).
+    x = window.astype(np.longdouble)
+    shift = x[0]
+    y = x - shift
+    y_mean = np.mean(y)
+    mu = float(shift + y_mean)
+    d = y - y_mean
+    var_ld = np.mean(d * d)
+    if var_ld == 0.0:
         return {"mean": mu, "std": 0.0, "var": 0.0, "skew": float("nan"), "kurt": float("nan")}
-    std = math.sqrt(var)
-    skew = float(np.mean(d**3) / (std**3))
-    kurt = float(np.mean(d**4) / (var**2) - 3.0)
-    return {"mean": mu, "std": std, "var": var, "skew": skew, "kurt": kurt}
+    std_ld = np.sqrt(var_ld)
+    skew = float(np.mean(d**3) / (std_ld**3))
+    kurt = float(np.mean(d**4) / (var_ld**2) - 3.0)
+    return {"mean": mu, "std": float(std_ld), "var": float(var_ld), "skew": skew, "kurt": kurt}
+
+
+def _json_safe(obj):
+    """Normalize non-finite floats to documented string tokens for strict RFC 8259 JSON."""
+    if isinstance(obj, float):
+        if math.isnan(obj):
+            return "NaN"
+        if math.isinf(obj):
+            return "Infinity" if obj > 0 else "-Infinity"
+        return obj
+    if isinstance(obj, dict):
+        return {k: _json_safe(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_json_safe(v) for v in obj]
+    return obj
 
 
 def rel_err(val: float, ref: float) -> float:
@@ -158,7 +180,9 @@ def main() -> None:
         "regimes": results,
         "nan_inf_recovery": {"nan_during_burst": nan_during, "clean_after_eviction": clean_after},
     }
-    (out_dir / "stability_results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out_dir / "stability_results.json").write_text(
+        json.dumps(_json_safe(summary), indent=2, allow_nan=False), encoding="utf-8"
+    )
 
     # Print markdown table
     print(f"# Adversarial Streaming Stability Results (kymora {kymora.__version__}, W={w}, N={n})")

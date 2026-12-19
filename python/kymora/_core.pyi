@@ -12,12 +12,15 @@ _I64Array = npt.NDArray[np.int64]
 def extract_one(
     x: _F64Array | _F32Array | Sequence[float],
     profile: str | None = None,
+    out: _F64Array | None = None,
 ) -> _F64Array:
     """Extract features for a single 1D series with minimal validation overhead.
 
     Args:
         x: 1D array or sequence of float64/float32 values.
         profile: Optional profile name (default "core33").
+        out: Optional preallocated writable C-contiguous 1D float64 buffer of
+            shape (n_features,) that must not overlap with ``x``.
 
     Returns:
         1D float64 array of shape (n_features,).

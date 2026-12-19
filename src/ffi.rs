@@ -71,10 +71,35 @@ fn get_out_array_1d<'py>(
         if !user_out.readonly().as_array().is_standard_layout() {
             return Err(KymoraError::NotContiguous { index: None }.into());
         }
+        // SAFETY: `user_out` is a valid Python NumPy array object bound to the GIL lifetime.
+        let flags = unsafe { (*user_out.as_array_ptr()).flags };
+        if (flags & numpy::npyffi::NPY_ARRAY_WRITEABLE) == 0 {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "out array is read-only (WRITEABLE=False)",
+            ));
+        }
         Ok(user_out.clone())
     } else {
         Ok(PyArray1::<f64>::zeros(py, [ncols], false))
     }
+}
+
+#[inline]
+fn ensure_no_overlap<T>(input: &[T], out: &Bound<'_, PyArray1<f64>>) -> PyResult<()> {
+    let in_start = input.as_ptr() as usize;
+    let in_end = in_start.saturating_add(std::mem::size_of_val(input));
+    let out_view = out.readonly();
+    let out_slice = out_view
+        .as_slice()
+        .map_err(|_| KymoraError::NotContiguous { index: None })?;
+    let out_start = out_slice.as_ptr() as usize;
+    let out_end = out_start.saturating_add(std::mem::size_of_val(out_slice));
+    if in_start < out_end && out_start < in_end {
+        return Err(pyo3::exceptions::PyValueError::new_err(
+            "out array must not overlap with input array",
+        ));
+    }
+    Ok(())
 }
 
 /// Strict C-contiguity rule (one place, documented once).
@@ -1483,6 +1508,9 @@ fn extract_one_slice_f64<'py>(
     match profile {
         "core33" => {
             let out_arr = get_out_array_1d(py, 33, out)?;
+            if out.is_some() {
+                ensure_no_overlap(slice, &out_arr)?;
+            }
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_core33(slice, scratch, out_slice);
@@ -1491,6 +1519,9 @@ fn extract_one_slice_f64<'py>(
         }
         "minimal" => {
             let out_arr = get_out_array_1d(py, pipeline::MINIMAL_COUNT, out)?;
+            if out.is_some() {
+                ensure_no_overlap(slice, &out_arr)?;
+            }
             let out_slice = out_slice_mut_1d(&out_arr)?;
             pipeline::run_minimal(slice, out_slice);
             Ok(out_arr)
@@ -1499,6 +1530,9 @@ fn extract_one_slice_f64<'py>(
             let plan = FeaturePlan::build(Some(profile), None::<&[&str]>)?;
             let n_cols = plan.n_features();
             let out_arr = get_out_array_1d(py, n_cols, out)?;
+            if out.is_some() {
+                ensure_no_overlap(slice, &out_arr)?;
+            }
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_plan(slice, &plan, scratch, out_slice);
@@ -1521,6 +1555,9 @@ fn extract_one_slice_f32<'py>(
     match profile {
         "core33" => {
             let out_arr = get_out_array_1d(py, 33, out)?;
+            if out.is_some() {
+                ensure_no_overlap(slice, &out_arr)?;
+            }
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_core33_f32(slice, scratch, out_slice);
