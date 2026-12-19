@@ -11,9 +11,9 @@ VENVS_DIR = Path(__file__).resolve().parent / ".venvs"
 BENCHES_DIR = Path(__file__).resolve().parent
 
 COMPETITORS = {
-    "antropy": BENCHES_DIR / "requirements-antropy.txt",
-    "tsflex": BENCHES_DIR / "requirements-tsflex.txt",
-    "sktime": BENCHES_DIR / "requirements-sktime.txt",
+    "antropy": BENCHES_DIR / "requirements" / "antropy.txt",
+    "tsflex": BENCHES_DIR / "requirements" / "tsflex.txt",
+    "sktime": BENCHES_DIR / "requirements" / "sktime.txt",
 }
 
 

@@ -92,7 +92,7 @@ def should_check_denylist(path: str) -> bool:
     """Return True if path is in the active scope for obsolete names and figures."""
     if path.startswith(("src/", "python/", "tests/")):
         return True
-    if path.startswith("notebooks/"):
+    if path.startswith("examples/"):
         return True
     if path.startswith(".github/workflows/"):
         return True
