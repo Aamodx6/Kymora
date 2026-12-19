@@ -15,7 +15,7 @@ python benchmarks/setup_venvs.py --lib all
 ```
 
 This runs `uv venv .venvs/<lib> --python 3.12` then
-`uv pip install -r benchmarks/requirements-<lib>.txt` for each of
+`uv pip install -r benchmarks/requirements/<lib>.txt` for each of
 `antropy`, `tsflex`, `sktime` (see `COMPETITORS` in `setup_venvs.py`).
 
 ## Running suites

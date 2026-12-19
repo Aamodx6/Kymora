@@ -194,7 +194,7 @@ Once agreed:
 | Bug fix with no contract change, docs, internals | patch |
 
 If a PR's version impact is unclear, say so in the description rather than
-guessing — see `docs/nan-policy.md#stability` and the compatibility table in
+guessing — see `docs/numerics.md` and the compatibility table in
 `docs/internal/arch.md`.
 
 ## Pull requests

@@ -9,7 +9,7 @@ pytest.importorskip("pandas")
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "docs" / "examples"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
 
 from sktime_adapter import KymoraFeatures
 

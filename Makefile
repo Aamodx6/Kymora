@@ -35,7 +35,7 @@ report:
 clean:  ## build outputs + caches (keeps target/, venvs, node_modules)
 	rm -rf site/ dist/ target/wheels/ target/test_wheel/
 	rm -rf .pytest_cache/ .hypothesis/ .mypy_cache/ .benchmarks/
-	rm -rf tests/__pycache__ benchmarks/suites/__pycache__ benchmarks/harness/__pycache__ benchmarks/adapters/__pycache__ tools/__pycache__ docs/examples/__pycache__
+	rm -rf tests/__pycache__ benchmarks/suites/__pycache__ benchmarks/harness/__pycache__ benchmarks/adapters/__pycache__ tools/__pycache__ examples/__pycache__
 
 distclean: clean  ## + target/, venvs, node_modules (full purge)
 	rm -rf target/ fuzz/target/ benchmarks/.venvs/ landing/node_modules/ landing/dist/

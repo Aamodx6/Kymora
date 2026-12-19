@@ -18,7 +18,7 @@ API. Reordering or removing a feature is a major-version change.
 
 **What happens on NaN / bad input?** NaN is a value (row-wide propagation);
 structural problems raise `ValueError`/`TypeError`. See
-[NaN policy](nan-policy.md).
+[Numerics and NaN policy](numerics.md).
 
 ## Performance
 

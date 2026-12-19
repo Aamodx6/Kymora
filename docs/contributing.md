@@ -45,7 +45,7 @@ flag.
    `Result<_, KymoraError>`; `src/error.rs` is the single conversion point to
    `PyErr`.
 3. **Structural errors and NaN values stay separate.** `KymoraError` describes
-   shapes and layout, never values — see the [NaN policy](nan-policy.md).
+   shapes and layout, never values — see [Numerics and NaN policy](numerics.md).
 
 ## Adding a feature
 

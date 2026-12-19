@@ -85,7 +85,7 @@ For detailed breakdowns, multi-core scaling, memory footprint sweeps, and UCR pr
 |---|---|
 | `feature_names()` order and length | Frozen across all minor releases within a major version |
 | Output dtype | `float64` default (with fast `float32` pipeline support) |
-| [NaN policy](nan-policy.md) | Exact and tested NaN propagation semantics |
+| [Numerics and NaN policy](numerics.md) | Exact and tested NaN propagation semantics |
 | Panic safety | Rust panics are intercepted and translated into Python exceptions |
 
 Numerical parity is validated feature by feature against NumPy and SciPy references.
