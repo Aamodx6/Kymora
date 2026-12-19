@@ -56,6 +56,27 @@ fn get_out_array<'py>(
     }
 }
 
+fn get_out_array_1d<'py>(
+    py: Python<'py>,
+    ncols: usize,
+    out: Option<&Bound<'py, PyArray1<f64>>>,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    if let Some(user_out) = out {
+        let shape = user_out.shape();
+        if shape.len() != 1 || shape[0] != ncols {
+            return Err(pyo3::exceptions::PyValueError::new_err(format!(
+                "out array shape mismatch: expected ({ncols},), got {shape:?}"
+            )));
+        }
+        if !user_out.readonly().as_array().is_standard_layout() {
+            return Err(KymoraError::NotContiguous { index: None }.into());
+        }
+        Ok(user_out.clone())
+    } else {
+        Ok(PyArray1::<f64>::zeros(py, [ncols], false))
+    }
+}
+
 /// Strict C-contiguity rule (one place, documented once).
 ///
 /// numpy's `PyReadonlyArray::as_slice` accepts Fortran-ordered buffers and
@@ -1406,11 +1427,12 @@ pub fn _exec_mode(n_series: usize, length: usize) -> &'static str {
 /// Designed for ultra-low latency single-series inference and streaming feeds.
 /// Operates directly on the caller thread without thread pool or task scheduling overhead.
 #[pyfunction]
-#[pyo3(signature = (x, profile = None))]
+#[pyo3(signature = (x, profile = None, out = None))]
 pub fn extract_one<'py>(
     py: Python<'py>,
     x: &Bound<'py, PyAny>,
     profile: Option<&str>,
+    out: Option<&Bound<'py, PyArray1<f64>>>,
 ) -> PyResult<Bound<'py, PyArray1<f64>>> {
     let prof = profile.unwrap_or("core33");
 
@@ -1420,7 +1442,7 @@ pub fn extract_one<'py>(
         let slice = view
             .as_slice()
             .ok_or(KymoraError::NotContiguous { index: None })?;
-        return extract_one_slice_f64(py, slice, prof);
+        return extract_one_slice_f64(py, slice, prof, out);
     }
 
     // 2. 1D float32 numpy array
@@ -1429,7 +1451,7 @@ pub fn extract_one<'py>(
         let slice = view
             .as_slice()
             .ok_or(KymoraError::NotContiguous { index: None })?;
-        return extract_one_slice_f32(py, slice, prof);
+        return extract_one_slice_f32(py, slice, prof, out);
     }
 
     // 3. 2D array with 1 row: (1, L)
@@ -1439,19 +1461,20 @@ pub fn extract_one<'py>(
             let slice = view
                 .as_slice()
                 .ok_or(KymoraError::NotContiguous { index: None })?;
-            return extract_one_slice_f64(py, slice, prof);
+            return extract_one_slice_f64(py, slice, prof, out);
         }
     }
 
     // 4. Sequence/list fallback
     let vec: Vec<f64> = x.extract()?;
-    extract_one_slice_f64(py, &vec, prof)
+    extract_one_slice_f64(py, &vec, prof, out)
 }
 
 fn extract_one_slice_f64<'py>(
     py: Python<'py>,
     slice: &[f64],
     profile: &str,
+    out: Option<&Bound<'py, PyArray1<f64>>>,
 ) -> PyResult<Bound<'py, PyArray1<f64>>> {
     if slice.is_empty() {
         return Err(KymoraError::EmptyInput.into());
@@ -1459,7 +1482,7 @@ fn extract_one_slice_f64<'py>(
 
     match profile {
         "core33" => {
-            let out_arr = PyArray1::<f64>::zeros(py, [33], false);
+            let out_arr = get_out_array_1d(py, 33, out)?;
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_core33(slice, scratch, out_slice);
@@ -1467,18 +1490,15 @@ fn extract_one_slice_f64<'py>(
             Ok(out_arr)
         }
         "minimal" => {
-            let out_arr = PyArray1::<f64>::zeros(py, [10], false);
+            let out_arr = get_out_array_1d(py, pipeline::MINIMAL_COUNT, out)?;
             let out_slice = out_slice_mut_1d(&out_arr)?;
-            let plan = FeaturePlan::build(Some("minimal"), None::<&[&str]>)?;
-            crate::scratch::with_thread_scratch(slice.len(), |scratch| {
-                pipeline::run_plan(slice, &plan, scratch, out_slice);
-            });
+            pipeline::run_minimal(slice, out_slice);
             Ok(out_arr)
         }
         _ => {
             let plan = FeaturePlan::build(Some(profile), None::<&[&str]>)?;
             let n_cols = plan.n_features();
-            let out_arr = PyArray1::<f64>::zeros(py, [n_cols], false);
+            let out_arr = get_out_array_1d(py, n_cols, out)?;
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_plan(slice, &plan, scratch, out_slice);
@@ -1492,6 +1512,7 @@ fn extract_one_slice_f32<'py>(
     py: Python<'py>,
     slice: &[f32],
     profile: &str,
+    out: Option<&Bound<'py, PyArray1<f64>>>,
 ) -> PyResult<Bound<'py, PyArray1<f64>>> {
     if slice.is_empty() {
         return Err(KymoraError::EmptyInput.into());
@@ -1499,7 +1520,7 @@ fn extract_one_slice_f32<'py>(
 
     match profile {
         "core33" => {
-            let out_arr = PyArray1::<f64>::zeros(py, [33], false);
+            let out_arr = get_out_array_1d(py, 33, out)?;
             let out_slice = out_slice_mut_1d(&out_arr)?;
             crate::scratch::with_thread_scratch(slice.len(), |scratch| {
                 pipeline::run_core33_f32(slice, scratch, out_slice);
@@ -1508,7 +1529,7 @@ fn extract_one_slice_f32<'py>(
         }
         _ => {
             let f64_vec: Vec<f64> = slice.iter().map(|&v| v as f64).collect();
-            extract_one_slice_f64(py, &f64_vec, profile)
+            extract_one_slice_f64(py, &f64_vec, profile, out)
         }
     }
 }

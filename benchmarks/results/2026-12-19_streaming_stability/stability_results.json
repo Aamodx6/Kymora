@@ -1,0 +1,104 @@
+{
+  "kymora_version": "0.8.3",
+  "regimes": [
+    {
+      "regime": "large_offset_1e9",
+      "window": 256,
+      "n_samples": 10000,
+      "kymora_max_rel_err": {
+        "mean": 1.192092895674337e-16,
+        "std": 1.7078454863544853e-14,
+        "var": 3.4045578787183767e-14,
+        "skew": 4.224721889312228e-05,
+        "kurt": 9.00475294434283e-06
+      },
+      "naive_max_rel_err": {
+        "mean": 3.814697265980297e-15,
+        "std": Infinity,
+        "var": 9283.127110297017,
+        "skew": Infinity,
+        "kurt": Infinity
+      }
+    },
+    {
+      "regime": "large_offset_1e6",
+      "window": 256,
+      "n_samples": 10000,
+      "kymora_max_rel_err": {
+        "mean": 1.1641533136966426e-16,
+        "std": 3.573716487060437e-15,
+        "var": 6.942798605493038e-15,
+        "skew": 1.4974567495228203e-06,
+        "kurt": 9.832973361695168e-09
+      },
+      "naive_max_rel_err": {
+        "mean": 2.2118913623068023e-15,
+        "std": 0.0029591362439507223,
+        "var": 0.005909516000591062,
+        "skew": 50374991.611186944,
+        "kurt": 133594023171333.2
+      }
+    },
+    {
+      "regime": "random_walk",
+      "window": 256,
+      "n_samples": 10000,
+      "kymora_max_rel_err": {
+        "mean": 8.674346722727361e-15,
+        "std": 1.0580768290822432e-15,
+        "var": 2.0167597886356553e-15,
+        "skew": 8.737533256136963e-13,
+        "kurt": 1.0294429290675936e-12
+      },
+      "naive_max_rel_err": {
+        "mean": 1.9083562790000195e-13,
+        "std": 9.380373875992036e-12,
+        "var": 1.8760772324485246e-11,
+        "skew": 2.2087152176791804e-08,
+        "kurt": 3.752748280609052e-05
+      }
+    },
+    {
+      "regime": "step_jump_1e6",
+      "window": 256,
+      "n_samples": 10000,
+      "kymora_max_rel_err": {
+        "mean": 1.8606851101183317e-13,
+        "std": 4.356355768582711e-15,
+        "var": 8.615531855027483e-15,
+        "skew": 6.008867423258852e-08,
+        "kurt": 6.286723070801653e-09
+      },
+      "naive_max_rel_err": {
+        "mean": 4.332671556677772e-12,
+        "std": 0.003889934658817275,
+        "var": 0.0077950009092842285,
+        "skew": 8157757.538964404,
+        "kurt": 4595975875880.471
+      }
+    },
+    {
+      "regime": "constant_42",
+      "window": 256,
+      "n_samples": 10000,
+      "kymora_max_rel_err": {
+        "mean": 0.0,
+        "std": 0.0,
+        "var": 0.0,
+        "skew": 0.0,
+        "kurt": 0.0
+      },
+      "naive_max_rel_err": {
+        "mean": 0.0,
+        "std": Infinity,
+        "var": 0.0,
+        "skew": 0.0,
+        "kurt": 0.0
+      }
+    }
+  ],
+  "nan_inf_recovery": {
+    "nan_during_burst": true,
+    "clean_after_eviction": true
+  }
+}

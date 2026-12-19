@@ -14,6 +14,90 @@ use crate::registry;
 use crate::scratch::Scratch;
 
 pub const CORE33_COUNT: usize = 33;
+pub const MINIMAL_COUNT: usize = 10;
+
+/// Fused, scratch-free extraction pipeline for the 10-feature `minimal` profile.
+/// Order: [mean, std, var, min, max, abs_energy, root_mean_square,
+///         mean_change, zero_crossings, mean_crossings].
+#[inline]
+pub fn run_minimal(x: &[f64], out: &mut [f64]) {
+    debug_assert!(out.len() >= MINIMAL_COUNT);
+
+    let n = x.len();
+    if n == 0 {
+        out[..MINIMAL_COUNT].fill(f64::NAN);
+        return;
+    }
+
+    let first = x[0];
+    let mut sum = 0.0f64;
+    let mut abs_energy = 0.0f64;
+    let mut min = first;
+    let mut max = first;
+    let mut constant = true;
+    let mut has_nan = false;
+    let mut zero_crossings = 0usize;
+    let mut prev_above_zero = first > 0.0;
+
+    for (i, &v) in x.iter().enumerate() {
+        sum += v;
+        abs_energy += v * v;
+        if v < min {
+            min = v;
+        }
+        if v > max {
+            max = v;
+        }
+        constant &= v == first;
+        has_nan |= v.is_nan();
+        let above_zero = v > 0.0;
+        if i > 0 {
+            zero_crossings += (above_zero != prev_above_zero) as usize;
+        }
+        prev_above_zero = above_zero;
+    }
+
+    if has_nan {
+        out[..MINIMAL_COUNT].fill(f64::NAN);
+        return;
+    }
+
+    let nf = n as f64;
+    let mean = sum / nf;
+
+    let mut m2 = 0.0f64;
+    let mut mean_crossings = 0usize;
+    let mut prev_above_mean = first > mean;
+
+    for (i, &v) in x.iter().enumerate() {
+        let d = v - mean;
+        m2 += d * d;
+        let above_mean = d > 0.0;
+        if i > 0 {
+            mean_crossings += (above_mean != prev_above_mean) as usize;
+        }
+        prev_above_mean = above_mean;
+    }
+
+    let var = if constant { 0.0 } else { m2 / nf };
+    let std = var.sqrt();
+    let mean_change = if n >= 2 {
+        (x[n - 1] - first) / ((n - 1) as f64)
+    } else {
+        f64::NAN
+    };
+
+    out[0] = mean;
+    out[1] = std;
+    out[2] = var;
+    out[3] = min;
+    out[4] = max;
+    out[5] = abs_energy;
+    out[6] = (abs_energy / nf).sqrt();
+    out[7] = mean_change;
+    out[8] = zero_crossings as f64;
+    out[9] = mean_crossings as f64;
+}
 
 /// Run a general feature plan on series `x` using lazy intermediates and multi-view dispatch.
 #[inline]

@@ -1,0 +1,57 @@
+{
+  "shape": [
+    1000,
+    500
+  ],
+  "kymora_version": "0.8.3",
+  "results": [
+    {
+      "library": "kymora (core33, 16T)",
+      "features": 33,
+      "median_ms": 3.030600000784034,
+      "series_per_sec": 329967.6630836449,
+      "ratio_vs_kymora": 1.0,
+      "note": "default catalog, zero input copy"
+    },
+    {
+      "library": "kymora (minimal, 16T)",
+      "features": 10,
+      "median_ms": 0.7387000005110167,
+      "series_per_sec": 1353729.523904456,
+      "ratio_vs_kymora": 0.24374711288850745,
+      "note": "10 basic stats, no sort/FFT"
+    },
+    {
+      "library": "polars (group_by, 10 stats)",
+      "features": 10,
+      "median_ms": 6.196800000907388,
+      "series_per_sec": 161373.61216330552,
+      "ratio_vs_kymora": 2.0447436148961393,
+      "note": "pre-built long DataFrame (reshape excluded)"
+    },
+    {
+      "library": "aeon Catch22 (16T)",
+      "features": 22,
+      "median_ms": 403.50000000034925,
+      "series_per_sec": 2478.3147459705933,
+      "ratio_vs_kymora": 133.14195205436596,
+      "note": "aeon 1.6.0 wrapper"
+    },
+    {
+      "library": "aeon MiniRocket (16T)",
+      "features": 9996,
+      "median_ms": 135.71239999873796,
+      "series_per_sec": 7368.523436394164,
+      "ratio_vs_kymora": 44.78070347905641,
+      "note": "randomized conv transform (not handcrafted stats); fit excluded"
+    },
+    {
+      "library": "tsfeatures (Nixtla, 16T)",
+      "features": 37,
+      "median_ms": 59777.33249999801,
+      "series_per_sec": 16.728749145841082,
+      "ratio_vs_kymora": 19724.58671039836,
+      "note": "single run, pre-built long DataFrame (reshape excluded)"
+    }
+  ]
+}
