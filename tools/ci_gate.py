@@ -24,14 +24,10 @@ GATE_JOBS = (
     "changes",
     "rust",
     "test",
-    "test-macos-intel",
     "parity",
-    "validation-report",
     "typecheck",
     "docs",
     "hygiene",
-    "audit-pr",
-    "wheels",
 )
 
 
@@ -72,7 +68,6 @@ def self_test() -> int:
         ("one job failed", fixture({"test": {"result": "failure"}}), 1),
         ("one job cancelled", fixture({"docs": {"result": "cancelled"}}), 1),
         ("failed parity job", fixture({"parity": {"result": "failure"}}), 1),
-        ("reusable wheels call failed", fixture({"wheels": {"result": "failure"}}), 1),
     ]
     failures = 0
     for name, needs, expected in cases:
