@@ -5,11 +5,10 @@
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/kymora.svg)](https://pypi.org/project/kymora/)
 [![PyPI Downloads](https://img.shields.io/pypi/dm/kymora)](https://pypi.org/project/kymora/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/Aamodx6/Kymora/actions/workflows/ci.yml/badge.svg)](https://github.com/Aamodx6/Kymora/actions/workflows/ci.yml)
-[![Release](https://github.com/Aamodx6/Kymora/actions/workflows/release.yml/badge.svg)](https://github.com/Aamodx6/Kymora/actions/workflows/release.yml)
-[![Nightly](https://github.com/Aamodx6/Kymora/actions/workflows/nightly.yml/badge.svg)](https://github.com/Aamodx6/Kymora/actions/workflows/nightly.yml)
-[![Docs](https://img.shields.io/badge/docs-mkdocs-blue)](https://aamodx6.github.io/Kymora/)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.placeholder-blue)](https://zenodo.org)
+[![CI](https://github.com/Kymora-org/Kymora/actions/workflows/ci.yml/badge.svg)](https://github.com/Kymora-org/Kymora/actions/workflows/ci.yml)
+[![Release](https://github.com/Kymora-org/Kymora/actions/workflows/release.yml/badge.svg)](https://github.com/Kymora-org/Kymora/actions/workflows/release.yml)
+[![Nightly](https://github.com/Kymora-org/Kymora/actions/workflows/nightly.yml/badge.svg)](https://github.com/Kymora-org/Kymora/actions/workflows/nightly.yml)
+[![Docs](https://img.shields.io/badge/docs-mkdocs-blue)](https://kymora-org.github.io/Kymora/)
 
 > [!NOTE]
 > On PyPI, the package is published and installed as [`kymora`](https://pypi.org/project/kymora/):
@@ -21,7 +20,7 @@
 
 **Kymora** is a high-performance **Time Series Feature Extraction Library** for Python, powered by a native Rust engine (no copy of the input) with a clean, Scikit-Learn-compatible interface—ideal for machine learning pipelines, quantitative finance, real-time sensor telemetry, and high-throughput research.
 
-[PyPI](https://pypi.org/project/kymora/) • [Features](#key-features) • [Installation](#installation) • [Quickstart](#quickstart) • [Benchmarks](#benchmarks) • [Streaming & Real-Time Telemetry](#streaming-real-time-telemetry) • [Scikit-Learn Integration](#scikit-learn-pipeline) • [Documentation](https://aamodx6.github.io/Kymora/) • [Website](https://landing-drab-six-14.vercel.app)
+[PyPI](https://pypi.org/project/kymora/) • [Features](#key-features) • [Installation](#installation) • [Quickstart](#quickstart) • [Benchmarks](#benchmarks) • [Streaming & Real-Time Telemetry](#streaming-real-time-telemetry) • [Scikit-Learn Integration](#scikit-learn-pipeline) • [Documentation](https://kymora-org.github.io/Kymora/) • [Website](https://landing-drab-six-14.vercel.app)
 
 ---
 
@@ -29,7 +28,7 @@
 
 Traditional Python time-series feature libraries (`tsfresh`, `TSFEL`, `catch22`) force a painful trade-off: **wait minutes to hours for feature extraction, or risk Out-Of-Memory (OOM) crashes from defensive copies.** Kymora eliminates that trade-off.
 
-* **Throughput (measured):** Pooled median **514,245 series/second** (1.94 ms; 95% bootstrap CI [495,050, 529,605] series/s, [1.89, 2.02] ms; isolated baseline 358,654 series/s / 2.79 ms) across 3 same-session interleaved rounds with inter-block cooldowns on an i7-13620H laptop, 10 cores / 16 threads under High Performance scheme — about **95.4×** `catch22` (143.1× per-feature), **1,291×** `TSFEL` (273.0× per-feature), and **12,106×** `tsfresh` (514.1× per-feature) raw time on the same machine (see Benchmarks and `CLAIMS.md`).
+* **Throughput (measured):** Pooled median **514,245 series/second** (1.94 ms; 95% bootstrap CI [495,050, 529,605] series/s, [1.89, 2.02] ms; isolated baseline 358,654 series/s / 2.79 ms) across 3 same-session interleaved rounds with inter-block cooldowns on an i7-13620H laptop, 10 cores / 16 threads under High Performance scheme — about **95.4×** `catch22` (143.1× per-feature), **1,291×** `TSFEL` (273.0× per-feature), and **12,106×** `tsfresh` (514.1× per-feature) raw time on the same machine (see Benchmarks).
 * **Direct Buffer Ingestion (No Input Copy):** Directly borrows contiguous NumPy buffer pointers via PyO3. No copy of the input, no DataFrame melting, and predictable worker scratch memory ($O(T \times L)$, ~2.29–3.33 MiB at $N \le 10,000$; does not scale with $N$).
 * **33 Curated, High-Signal Features:** Avoids the curse of dimensionality. Features are mathematically non-redundant ($|r| < 0.70$ for 83.3% of pairs), spanning distribution moments, quantiles, crossings, spectral power, and permutation entropy.
 * **Full Multi-Core Scaling (GIL-Free):** Releases Python's Global Interpreter Lock (GIL) across the entire computation region, saturating all CPU cores with Rayon's work-stealing scheduler.
@@ -59,7 +58,7 @@ pip install kymora
 
 #### From Source (Development)
 ```bash
-git clone https://github.com/Aamodx6/Kymora.git
+git clone https://github.com/Kymora-org/Kymora.git
 cd Kymora
 pip install maturin
 maturin develop --release
@@ -156,7 +155,7 @@ df = kymora.extract_features_df(X, features=features, fs=100.0)
 
 #### Real-World Benchmark: Kymora vs TSFEL on Canonical UCR Datasets
 
-Tested across canonical real-world empirical time series (300 series per dataset, 16 threads, Python 3.14.6; report: [`benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md)):
+Tested across canonical real-world empirical time series (300 series per dataset, 16 threads, Python 3.14.6):
 
 | Real Dataset | Domain / Signal | Series Length ($L$) | Kymora Latency | TSFEL Latency | Real Data Speedup | Parity Error |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -252,7 +251,7 @@ print(kymora.describe_feature("autocorr_lag_1"))
 
 ### Benchmarks
 
-All numbers below are pooled medians from interleaved rounds with 95% bootstrap CIs, subprocess-isolated, GC disabled — from one laptop (i7-13620H, 10 cores (6P+4E) / 16 threads, Windows 11, AC online; the Windows power scheme of each run is recorded in its artifact `env.json`, and this re-baseline ran on `Silent`). **Exploratory single-machine numbers, not fleet evidence.** Claim→artifact map: [`CLAIMS.md`](CLAIMS.md). Artifacts: `benchmarks/results/EQUAL_FEATURE_REPORT.md` + `2026-11-22_equal_feature/` (equal-feature, 2026-11-22), `benchmarks/results/2026-11-22_remeasure/` (profiles / scaling / memory, 2026-11-22), `benchmarks/results/2026-11-22_reproduce_readme/` (raw-time full catalogs, 2026-11-22):
+All numbers below are pooled medians from interleaved rounds with 95% bootstrap CIs, subprocess-isolated, GC disabled — from one laptop (i7-13620H, 10 cores (6P+4E) / 16 threads, Windows 11, AC online; the Windows power scheme of each run is recorded in its environment metadata). **Exploratory single-machine numbers, not fleet evidence.** See [`docs/benchmarks.md`](docs/benchmarks.md) for methodology and full breakdowns.
 
 #### Equal-feature comparison — the like-for-like table (1,000 × 500)
 
@@ -316,11 +315,11 @@ Speed is meaningless if features fail to predict well downstream. We evaluated K
 
 * **Predictive accuracy:** Kymora achieves catch22-class accuracy at ~100× lower cost (core33 achieves 79.96% RF / 77.42% Ridge vs catch22 79.83% RF / 75.75% Ridge; 117.2× faster median extraction). tsfresh and TSFEL are more accurate (mean RF accuracy gaps: +1.04% for TSFEL, +4.83% for tsfresh, $p < 0.05$), reflecting their larger feature catalogs (156 and 777 features vs 33), but require 100× to 10,000× longer extraction runtime.
 * **Extended and Full profiles:** Kymora's `extended` (143 feats) and `full` (543 feats) profiles achieve 83.12% and 82.79% RF accuracy, outperforming TSFEL and closing the predictive gap to tsfresh, while extracting in ~1.7–2.2 ms.
-* Full per-dataset accuracy breakdown, Holm-adjusted $p$-values, and Pareto frontier: [`benchmarks/results/DOWNSTREAM_UCR_REPORT.md`](benchmarks/results/DOWNSTREAM_UCR_REPORT.md).
+* Methodology and full breakdowns: [`docs/benchmarks.md`](docs/benchmarks.md).
 
 #### Where Kymora is slower
 
-Honest losses, with evidence (`benchmarks/results/2026-10-05_l1_rerun/l1_root_cause.json`, `benchmarks/results/L1_ROOT_CAUSE.md`, `benchmarks/results/SMALL_BATCH_REPORT.md`, `docs/internal/single_call_overhead.md`):
+Honest losses:
 
 - **Tiny single-shot calls:** Against a hand-written Numba baseline on the same 33 features, Kymora loses at 1 × 10 (p50 5.90 µs vs Numba 3.00 µs) and 1 × 100 with standard `extract_features` (p50 7.50 µs vs Numba 14.40 µs steady-state; first-call 35.2 µs), where Numba JIT compiles inline loops. With dedicated `kymora.extract_one(x)`, single-call latency drops to **3.90 µs** (p99 6.40 µs; target <8 µs achieved by bypassing GIL release and caching thread-local scratchpads). We keep the Numba 1×10 loss in the ledger honestly.
 - **Small-batch threshold:** Inline sequential caller execution below 8,000 points (`SERIAL_WORK_SIZE_THRESHOLD = 8000`, configurable via `KYMORA_SERIAL_THRESHOLD`) matches 1T and 16T execution and avoids Rayon thread wake jitter.
@@ -375,12 +374,12 @@ pip install kymora
 ### Contributing
 
 Contributions, bug reports, and PRs are welcome!
-Please check [`CONTRIBUTING.md`](https://github.com/Aamodx6/Kymora/blob/main/CONTRIBUTING.md) for details on setting up the local Rust/Python development environment and running the benchmark suites.
+Please check [`CONTRIBUTING.md`](https://github.com/Kymora-org/Kymora/blob/main/CONTRIBUTING.md) for details on setting up the local Rust/Python development environment and running the benchmark suites.
 
 ---
 
 ### License
 
-Distributed under the **MIT License**. See [`LICENSE`](https://github.com/Aamodx6/Kymora/blob/main/LICENSE) for details.
+Distributed under the **MIT License**. See [`LICENSE`](https://github.com/Kymora-org/Kymora/blob/main/LICENSE) for details.
 
 *Built with Rust and Python by [Aamod](https://github.com/Aamodx6).*

@@ -1,7 +1,7 @@
 # Contributing
 
 The full guide lives in
-[CONTRIBUTING.md](https://github.com/Aamodx6/Kymora/blob/main/CONTRIBUTING.md)
+[CONTRIBUTING.md](https://github.com/Kymora-org/Kymora/blob/main/CONTRIBUTING.md)
 in the repository. This page is the short version.
 
 ## Setup
@@ -9,7 +9,7 @@ in the repository. This page is the short version.
 You need a [Rust toolchain](https://rustup.rs/) and Python 3.10+.
 
 ```bash
-git clone https://github.com/Aamodx6/Kymora
+git clone https://github.com/Kymora-org/Kymora
 cd Kymora
 python -m venv .venv
 . .venv/bin/activate          # .venv\Scripts\activate on Windows

@@ -3,7 +3,7 @@
 How to get the most out of kymora, and when not to bother. Numbers below
 are exploratory single-machine results (i7-13620H, Windows 11); re-run the
 suites on your hardware before quoting anything. Claim→artifact map:
-[CLAIMS.md](https://github.com/Aamodx6/Kymora/blob/main/CLAIMS.md).
+[CLAIMS.md](https://github.com/Kymora-org/Kymora/blob/main/CLAIMS.md).
 
 ## Thread tuning
 

@@ -5,11 +5,12 @@ title: "Kymora: High-Throughput Batch and Streaming Time-Series Feature Extracti
 authors:
   - family-names: Kumar
     given-names: Aamod
+    orcid: "https://orcid.org/0009-0003-5375-7410"
     affiliation: "Independent Researcher, Uttar Pradesh, India"
 version: 0.8.3
 date-released: 2026-11-24
 license: MIT
-repository-code: "https://github.com/Aamodx6/Kymora"
+repository-code: "https://github.com/Kymora-org/Kymora"
 url: "https://pypi.org/project/kymora/"
 keywords:
   - time-series

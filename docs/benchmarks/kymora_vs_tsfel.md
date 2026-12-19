@@ -52,7 +52,7 @@ features = kfe.extract_by_domain(X, domain="statistical")
 
 ## Canonical Real-World Benchmark (UCR Archive)
 
-Measured on the 14 statistical domain features across canonical fixed train/test splits from the UCR Time Series Archive (i7-13620H laptop, 16 threads, Python 3.14; artifact: [`benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Aamodx6/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md)):
+Measured on the 14 statistical domain features across canonical fixed train/test splits from the UCR Time Series Archive (i7-13620H laptop, 16 threads, Python 3.14; artifact: [`benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Kymora-org/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md)):
 
 | Dataset | Shape | TSFEL Time | Kymora Time | Speedup |
 | :--- | :---: | :---: | :---: | :---: |

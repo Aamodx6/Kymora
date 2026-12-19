@@ -32,7 +32,7 @@ library itself. Requires a [Rust toolchain](https://rustup.rs/) (Rust >= 1.75),
 `cargo vendor` offline cache):
 
 ```bash
-git clone https://github.com/Aamodx6/Kymora
+git clone https://github.com/Kymora-org/Kymora
 cd Kymora
 python -m venv .venv && . .venv/bin/activate   # .venv\Scripts\activate on Windows
 pip install maturin

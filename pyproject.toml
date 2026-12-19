@@ -57,10 +57,10 @@ dev-parity = ["tsfresh>=0.21.2", "tsfel>=0.2.0", "pycatch22>=1.0.2"]
 
 [project.urls]
 Homepage = "https://landing-drab-six-14.vercel.app"
-Documentation = "https://aamodx6.github.io/Kymora/"
-Repository = "https://github.com/Aamodx6/Kymora"
-Issues = "https://github.com/Aamodx6/Kymora/issues"
-Changelog = "https://github.com/Aamodx6/Kymora/blob/main/CHANGELOG.md"
+Documentation = "https://kymora-org.github.io/Kymora/"
+Repository = "https://github.com/Kymora-org/Kymora"
+Issues = "https://github.com/Kymora-org/Kymora/issues"
+Changelog = "https://github.com/Kymora-org/Kymora/blob/main/CHANGELOG.md"
 
 [tool.maturin]
 python-source = "python"
@@ -74,7 +74,6 @@ exclude = [
   ".github/**",
   ".gitignore",
   "benchmarks/results/**",
-  "landing/**",
   "paper/**",
   "patent/**",
   "fuzz/**",

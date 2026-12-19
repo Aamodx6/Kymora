@@ -10,7 +10,7 @@ before opening a PR that adds one.
 You need a [Rust toolchain](https://rustup.rs/) and Python 3.10+.
 
 ```bash
-git clone https://github.com/Aamodx6/Kymora
+git clone https://github.com/Kymora-org/Kymora
 cd Kymora
 python -m venv .venv
 . .venv/bin/activate          # .venv\Scripts\activate on Windows

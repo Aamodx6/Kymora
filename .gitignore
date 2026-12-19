@@ -1,8 +1,8 @@
 # Kymora .gitignore — every entry below is regenerable via documented commands
-# (`make dev`, `mkdocs build`, per-dir READMEs). See CLEANUP_STATUS.md Phase 2.
+# (`make dev`, `mkdocs build`, per-dir READMEs).
 #
 # FROZEN EVIDENCE (never ignore — must stay tracked):
-#   tests/golden/, benchmarks/results/ (tracked runs cited by CLAIMS.md),
+#   tests/golden/, benchmarks/results/perf_baseline.json,
 #   benchmarks/agreement/, benchmarks/report/, Cargo.lock.
 # Do NOT add patterns matching those paths. `*.svg` is deliberately absent:
 # benchmarks/report/charts/*.svg is tracked evidence.
@@ -53,6 +53,7 @@ perf.data*
 
 # --- Local tool state (not repo content) ---
 .gstack/
+.freebuff/
 
 # --- IDE files ---
 .vscode/

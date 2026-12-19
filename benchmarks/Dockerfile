@@ -31,4 +31,4 @@ COPY . /workspace
 # Build Kymora in release mode
 RUN maturin develop --release || pip install -e .
 
-CMD ["bash", "reproduce.sh"]
+CMD ["bash", "benchmarks/reproduce.sh"]

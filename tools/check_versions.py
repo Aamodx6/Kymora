@@ -7,7 +7,6 @@ Usage:
 """
 
 import argparse
-import json
 import re
 import sys
 from pathlib import Path
@@ -17,7 +16,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 CARGO_TOML = REPO_ROOT / "Cargo.toml"
 PYPROJECT_TOML = REPO_ROOT / "pyproject.toml"
 CITATION_CFF = REPO_ROOT / "CITATION.cff"
-ZENODO_JSON = REPO_ROOT / ".zenodo.json"
 DOCS_API_MD = REPO_ROOT / "docs" / "api.md"
 
 
@@ -43,22 +41,6 @@ def get_citation_version() -> str:
     if not match:
         raise ValueError(f"Could not find version in {CITATION_CFF}")
     return match.group(1).strip()
-
-
-def verify_zenodo() -> list[str]:
-    errors = []
-    if not ZENODO_JSON.exists():
-        errors.append(f"Missing {ZENODO_JSON}")
-        return errors
-    try:
-        data = json.loads(ZENODO_JSON.read_text(encoding="utf-8"))
-        if not data.get("title"):
-            errors.append(f"{ZENODO_JSON} missing 'title'")
-        if not data.get("creators"):
-            errors.append(f"{ZENODO_JSON} missing 'creators'")
-    except Exception as exc:
-        errors.append(f"Invalid JSON in {ZENODO_JSON}: {exc}")
-    return errors
 
 
 def verify_docs_version(expected: str) -> list[str]:
@@ -89,7 +71,6 @@ def main() -> int:
         errors.append(f"CITATION.cff version '{citation_ver}' != expected '{canonical}'")
 
     errors.extend(verify_pyproject())
-    errors.extend(verify_zenodo())
     errors.extend(verify_docs_version(canonical))
 
     if errors:
@@ -98,7 +79,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"OK: All version strings match canonical '{canonical}' across Cargo.toml, pyproject.toml, CITATION.cff, docs, and .zenodo.json.")
+    print(f"OK: All version strings match canonical '{canonical}' across Cargo.toml, pyproject.toml, CITATION.cff, and docs.")
     return 0
 
 
