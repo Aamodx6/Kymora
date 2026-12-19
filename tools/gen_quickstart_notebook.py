@@ -1,4 +1,4 @@
-"""Generate docs/notebooks/quickstart.ipynb for Kymora documentation and Colab."""
+"""Generate examples/notebooks/00_quickstart.ipynb for Kymora documentation and Colab."""
 
 import json
 import os
@@ -11,7 +11,7 @@ notebook = {
             "source": [
                 "# Kymora: High-Performance Time-Series Feature Extraction\n",
                 "\n",
-                "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kymora-org/Kymora/blob/main/docs/notebooks/quickstart.ipynb)\n",
+                "[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Kymora-org/Kymora/blob/main/examples/notebooks/00_quickstart.ipynb)\n",
                 "\n",
                 "This notebook demonstrates how to use **Kymora** for high-performance time-series feature extraction in Python, powered by a native Rust engine.\n",
                 "\n",
@@ -220,6 +220,7 @@ notebook = {
 }
 
 os.makedirs("docs/notebooks", exist_ok=True)
-with open("docs/notebooks/quickstart.ipynb", "w", encoding="utf-8") as f:
+os.makedirs("examples/notebooks", exist_ok=True)
+with open("examples/notebooks/00_quickstart.ipynb", "w", encoding="utf-8") as f:
     json.dump(notebook, f, indent=2)
-print("Successfully generated docs/notebooks/quickstart.ipynb")
+print("Successfully generated examples/notebooks/00_quickstart.ipynb")

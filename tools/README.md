@@ -13,7 +13,7 @@ Scripts only — no packages, no vendored code. Run from the repo root
 | `check_versions.py` | Verify version strings agree across `Cargo.toml`, `pyproject.toml`, `CITATION.cff`, and docs. |
 | `ci_gate.py` | Evaluate the CI `needs` context JSON for the `ci-gate` job. |
 | `gen_feature_docs.py` | Generate `docs/features.md` from the built library. |
-| `gen_quickstart_notebook.py` | Generate `docs/notebooks/quickstart.ipynb`. |
+| `gen_quickstart_notebook.py` | Generate `examples/notebooks/00_quickstart.ipynb`. |
 | `perf_gate.py` | Performance regression gate for the `core33` hot path. |
 | `streaming_report.py` | Build the streaming benchmark report artifact. |
 | `validation_report.py` | Generate the reference-validation report (max abs error per feature). |
