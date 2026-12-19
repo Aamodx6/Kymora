@@ -25,7 +25,7 @@ structural problems raise `ValueError`/`TypeError`. See
 **What do the headline numbers mean?** `core33` medians from the committed
 benchmark artifacts on one laptop (exploratory — hardware and threads are always
 stated beside a number). Every published number traces to an artifact via
-[CLAIMS.md](https://github.com/Aamodx6/Kymora/blob/main/CLAIMS.md).
+[CLAIMS.md](https://github.com/Kymora-org/Kymora/blob/main/CLAIMS.md).
 
 **When should I *not* use this?** See
 [When NOT to use Kymora](when-not-to-use.md).

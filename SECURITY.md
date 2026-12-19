@@ -16,7 +16,7 @@ not backported; upgrading is the recommended mitigation.
 Please do **not** open a public issue for security reports.
 
 Use GitHub's private reporting for this repository:
-https://github.com/Aamodx6/Kymora/security/advisories/new
+https://github.com/Kymora-org/Kymora/security/advisories/new
 
 Include, when possible:
 

@@ -71,7 +71,7 @@ overhead you can optimise away.
 
 ### Head-to-Head Real-World Empirical Benchmarks vs TSFEL
 
-To guarantee real-world industry fidelity, we evaluated Kymora head-to-head against TSFEL and tsfresh across canonical real-world empirical time series from the UCR Time Series Archive (16 threads, Python 3.14.6; artifacts: [`KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Aamodx6/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md) and [`KYMORA_VS_TSFEL_TSFRESH_BENCHMARK_REPORT.md`](https://github.com/Aamodx6/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_TSFRESH_BENCHMARK_REPORT.md)):
+To guarantee real-world industry fidelity, we evaluated Kymora head-to-head against TSFEL and tsfresh across canonical real-world empirical time series from the UCR Time Series Archive (16 threads, Python 3.14.6; artifacts: [`KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Kymora-org/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md) and [`KYMORA_VS_TSFEL_TSFRESH_BENCHMARK_REPORT.md`](https://github.com/Kymora-org/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_TSFRESH_BENCHMARK_REPORT.md)):
 
 | Real Dataset | Domain / Signal | Series Length ($L$) | Kymora Latency | TSFEL Latency | Real Data Speedup | Numerical Parity Error |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -118,7 +118,7 @@ No honest benchmark omits the losses (full analysis in
 which runs, in order: competitor venv setup (`benchmarks/setup_venvs.py`),
 the B0 smoke matrix, the B1 agreement/parity suite, and the report build.
 Every figure in the README, docs, and landing page traces to an
-artifact in `benchmarks/results/` via [CLAIMS.md](https://github.com/Aamodx6/Kymora/blob/main/CLAIMS.md);
+artifact in `benchmarks/results/` via [CLAIMS.md](https://github.com/Kymora-org/Kymora/blob/main/CLAIMS.md);
 `tools/check_claims.py` fails the build if a figure appears anywhere
 without a CLAIMS.md entry.
 

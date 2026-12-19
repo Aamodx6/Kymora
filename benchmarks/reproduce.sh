@@ -5,10 +5,10 @@
 set -euo pipefail
 
 echo "================================================================="
-echo "        Kymora Benchmark Reproduction Suite (0.8.2)              "
+echo "        Kymora Benchmark Reproduction Suite                      "
 echo "================================================================="
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 VENV_DIR="${ROOT_DIR}/.reproduce_venv"
@@ -22,10 +22,8 @@ if command -v uv >/dev/null 2>&1; then
     source "$VENV_DIR/bin/activate" 2>/dev/null || source "$VENV_DIR/Scripts/activate"
     uv pip install --upgrade pip
     uv pip install numpy scipy numba tabulate pandas tsfresh pycatch22 tsfel
-    if [ -f "dist/kymora-0.8.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl" ]; then
-        uv pip install dist/kymora-0.8.2-*.whl
-    elif [ -f "dist/kymora-0.8.2-cp38-abi3-win_amd64.whl" ]; then
-        uv pip install dist/kymora-0.8.2-*.whl
+    if compgen -G "dist/kymora-*.whl" >/dev/null; then
+        uv pip install dist/kymora-*.whl
     else
         uv pip install -e ".[bench,test]" --no-build-isolation
     fi
@@ -90,5 +88,5 @@ EOF
 
 echo ""
 echo "================================================================="
-echo "  Reproduction completed successfully. Details in CLAIMS.md.    "
+echo "  Reproduction completed successfully.                             "
 echo "================================================================="

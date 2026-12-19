@@ -1,13 +1,10 @@
 site_name: Kymora · Time Series Feature Extraction Library
 site_description: High-performance Time Series Feature Extraction Library in Rust and Python. Up to 1,000x faster alternative to TSFEL, tsfresh, and catch22.
 site_author: Aamod Kumar
-site_url: https://aamodx6.github.io/Kymora/
-repo_url: https://github.com/Aamodx6/Kymora
-repo_name: Aamodx6/Kymora
+site_url: https://kymora-org.github.io/Kymora/
+repo_url: https://github.com/Kymora-org/Kymora
+repo_name: Kymora-org/Kymora
 edit_uri: edit/main/docs/
-
-exclude_docs: |
-  internal/*
 
 theme:
   name: material
@@ -41,7 +38,6 @@ nav:
     - Multichannel: multivariate.md
     - Float32: float32.md
     - Numerics and NaN policy: numerics.md
-    - NaN policy: nan-policy.md
     - Performance: performance.md
     - Validation report: validation.md
     - Parity matrix: parity_matrix.md
@@ -52,9 +48,8 @@ nav:
     - Feature mapping: benchmarks/feature_mapping.md
   - Project:
     - Contributing: contributing.md
-    - Roadmap: ROADMAP.md
-    - Changelog: https://github.com/Aamodx6/Kymora/blob/main/CHANGELOG.md
-    - Architecture: https://github.com/Aamodx6/Kymora/blob/main/docs/internal/arch.md
+    - Roadmap: https://github.com/Kymora-org/Kymora/blob/main/ROADMAP.md
+    - Changelog: https://github.com/Kymora-org/Kymora/blob/main/CHANGELOG.md
 
 markdown_extensions:
   - admonition
@@ -68,6 +63,6 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/Aamodx6/Kymora
+      link: https://github.com/Kymora-org/Kymora
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/kymora/

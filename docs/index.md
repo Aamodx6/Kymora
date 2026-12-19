@@ -37,11 +37,11 @@ df = kymora.extract_features_df(X)       # pandas DataFrame with labeled columns
 
 ## Benchmarks Overview
 
-All numbers below are pooled medians from interleaved rounds with 95% bootstrap CIs, subprocess-isolated, GC disabled — measured on an Intel Core i7-13620H (10 cores, 6P+4E, 16 threads, High Performance power scheme). For complete methodology, reproduction scripts, and artifact SHAs, see [Benchmarks](benchmarks.md) and [`CLAIMS.md`](https://github.com/Aamodx6/Kymora/blob/main/CLAIMS.md).
+All numbers below are pooled medians from interleaved rounds with 95% bootstrap CIs, subprocess-isolated, GC disabled — measured on an Intel Core i7-13620H (10 cores, 6P+4E, 16 threads, High Performance power scheme). For complete methodology, reproduction scripts, and artifact SHAs, see [Benchmarks](benchmarks.md) and [`CLAIMS.md`](https://github.com/Kymora-org/Kymora/blob/main/CLAIMS.md).
 
 ### Canonical Real-World Empirical Benchmarks (UCR Archive)
 
-Tested across canonical real-world empirical time series datasets (300 series per dataset, 16 threads, Python 3.14.6; artifact: [`benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Aamodx6/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md)):
+Tested across canonical real-world empirical time series datasets (300 series per dataset, 16 threads, Python 3.14.6; artifact: [`benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md`](https://github.com/Kymora-org/Kymora/blob/main/benchmarks/results/KYMORA_VS_TSFEL_BENCHMARK_REPORT.md)):
 
 | Real Dataset | Domain / Signal | Series Length ($L$) | Kymora Latency | TSFEL Latency | Real Data Speedup | Numerical Parity Error |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |

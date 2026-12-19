@@ -10,7 +10,7 @@ authors:
 version: 0.8.3
 date-released: 2026-11-24
 license: MIT
-repository-code: "https://github.com/Aamodx6/Kymora"
+repository-code: "https://github.com/Kymora-org/Kymora"
 url: "https://pypi.org/project/kymora/"
 keywords:
   - time-series

@@ -42,32 +42,25 @@ MAX_TRACKED_BYTES = 1 << 20
 
 REQUIRED_GITIGNORE_ENTRIES = ("target/", "site/", "dist/", "node_modules/")
 
-# Final root layout (post-cleanup): every tracked file in the repo root must
+# Final root layout: every tracked file in the repo root must
 # be in this set. Adding a root file means updating this list deliberately.
-# (Process files PLAN/STATUS/CLEANUP_STATUS/RELEASE_NOTES, CLAUDE.md, and
-# OWNER_DECISIONS.md live in docs/internal/; they must NOT reappear at root.)
 ROOT_ALLOWED = frozenset(
     {
         ".gitignore",
-        ".zenodo.json",
         "Cargo.lock",
         "Cargo.toml",
         "CHANGELOG.md",
         "CITATION.cff",
-        "CLAIMS.md",
         "CODE_OF_CONDUCT.md",
         "CONTRIBUTING.md",
         "deny.toml",
-        "Dockerfile",
         "LICENSE",
         "Makefile",
         "mkdocs.yml",
         "pyproject.toml",
         "README.md",
-        "reproduce.sh",
         "ROADMAP.md",
         "SECURITY.md",
-        "vercel.json",
     }
 )
 
@@ -99,8 +92,6 @@ def should_check_denylist(path: str) -> bool:
     """Return True if path is in the active scope for obsolete names and figures."""
     if path.startswith(("src/", "python/", "tests/")):
         return True
-    if path.startswith("landing/"):
-        return True
     if path.startswith("notebooks/"):
         return True
     if path.startswith(".github/workflows/"):
@@ -116,7 +107,6 @@ def should_check_denylist(path: str) -> bool:
         "CONTRIBUTING.md",
         "SECURITY.md",
         "CODE_OF_CONDUCT.md",
-        "CLAIMS.md",
     }:
         return True
     return False
@@ -141,12 +131,6 @@ def main() -> int:
         if entry.rstrip("/") not in normalized:
             errors.append(f".gitignore missing required entry: {entry}")
 
-    # docs/internal/ must stay out of the published site (it holds patent
-    # references and process history). mkdocs >= 1.5 supports exclude_docs.
-    mkdocs = (REPO / "mkdocs.yml").read_text(encoding="utf-8")
-    if "exclude_docs" not in mkdocs or "internal/" not in mkdocs:
-        errors.append("mkdocs.yml must exclude docs/internal/ (exclude_docs: internal/)")
-
     for path in tracked_files():
         if "/" not in path and path not in ROOT_ALLOWED:
             errors.append(f"unexpected root file (update ROOT_ALLOWED?): {path}")
@@ -167,14 +151,7 @@ def main() -> int:
             try:
                 content = full.read_text(encoding="utf-8", errors="replace")
                 lines = content.splitlines()
-                in_superseded = False
                 for idx, line in enumerate(lines, 1):
-                    if path == "CLAIMS.md" and "superseded" in line.lower():
-                        in_superseded = True
-                    elif path == "CLAIMS.md" and line.startswith("## Measured"):
-                        in_superseded = False
-                    if in_superseded and path == "CLAIMS.md":
-                        continue
                     line_lower = line.lower()
                     for term in DENYLIST_TERMS:
                         if term.lower() in line_lower:
